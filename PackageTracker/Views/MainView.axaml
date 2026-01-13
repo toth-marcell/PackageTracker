@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:PackageTracker.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="450"
+             x:Class="PackageTracker.Views.MainView"
+             x:DataType="vm:MainViewModel">
+	<Design.DataContext>
+		<!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+		<vm:MainViewModel/>
+	</Design.DataContext>
+	<Grid ColumnSpacing="5" RowSpacing="5">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="auto"/>
+			<ColumnDefinition Width=".5*"/>
+			<ColumnDefinition/>
+		</Grid.ColumnDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="auto"/>
+			<RowDefinition Height="auto"/>
+			<RowDefinition Height="auto"/>
+			<RowDefinition Height="auto"/>
+			<RowDefinition Height="auto"/>
+			<RowDefinition Height="auto"/>
+			<RowDefinition Height="auto"/>
+			<RowDefinition Height="auto"/>
+			<RowDefinition Height="auto"/>
+			<RowDefinition/>
+		</Grid.RowDefinitions>
+		<Menu Grid.ColumnSpan="3">
+			<MenuItem Header="_Fájl">
+				<MenuItem Header="_Minden mentése" Command="{Binding SaveCommand}"/>
+				<MenuItem Header="_Feldolgozás alatti mentése" Command="{Binding SaveCommand}" CommandParameter="0"/>
+				<MenuItem Header="_Kiszállítás alatti mentése" Command="{Binding SaveCommand}" CommandParameter="1"/>
+				<MenuItem Header="K_iszállított mentése" Command="{Binding SaveCommand}" CommandParameter="2"/>
+				<MenuItem Header="_Törölt mentése" Command="{Binding SaveCommand}" CommandParameter="3"/>
+				<Separator/>
+				<MenuItem Header="_Betöltés" Command="{Binding LoadCommand}"/>
+			</MenuItem>
+		</Menu>
+		<DataGrid Grid.Row="1" Grid.Column="2" Grid.RowSpan="9" ItemsSource="{Binding Packages}" IsReadOnly="True">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="Azonosító" Binding="{Binding Id}"/>
+				<DataGridTextColumn Header="Név" Binding="{Binding Name}"/>
+				<DataGridTextColumn Header="Feladás dátuma" Binding="{Binding PostDate}"/>
+				<DataGridTextColumn Header="Forrás város" Binding="{Binding SourceCity}"/>
+				<DataGridTextColumn Header="Cél város" Binding="{Binding DestinationCity}"/>
+				<DataGridTextColumn Header="Állapot" Binding="{Binding StateString}"/>
+				<DataGridTextColumn Header="Ár" Binding="{Binding Price}"/>
+				<DataGridTextColumn Header="Napok a kiszállításig" Binding="{Binding DaysLeft}"/>
+				<DataGridTemplateColumn Header="Műveletek">
+					<DataTemplate>
+						<Button Command="{Binding EditCommand}" CommandParameter="{Binding}">Szerkesztés</Button>
+					</DataTemplate>
+				</DataGridTemplateColumn>
+			</DataGrid.Columns>
+		</DataGrid>
+		<Label Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Right">Azonosító</Label>
+		<TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Id}" IsEnabled="{Binding !IsEditing}"/>
+		<Label Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Right">Név</Label>
+		<TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Name}"/>
+		<Label Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Right">Feladás dátuma</Label>
+		<DatePicker Grid.Row="3" Grid.Column="1" SelectedDate="{Binding PostDate}" HorizontalAlignment="Stretch" IsEnabled="{Binding !IsEditing}"/>
+		<Label Grid.Row="4" VerticalAlignment="Center" HorizontalAlignment="Right">Forrás város</Label>
+		<TextBox Grid.Row="4" Grid.Column="1" Text="{Binding SourceCity}" IsEnabled="{Binding !IsEditing}"/>
+		<Label Grid.Row="5" VerticalAlignment="Center" HorizontalAlignment="Right">Cél város</Label>
+		<TextBox Grid.Row="5" Grid.Column="1" Text="{Binding DestinationCity}"/>
+		<Label Grid.Row="6" VerticalAlignment="Center" HorizontalAlignment="Right">Állapot</Label>
+		<ComboBox Grid.Row="6" Grid.Column="1" SelectedIndex="{Binding State}" HorizontalAlignment="Stretch">
+			<ComboBoxItem>Feldolgozás alatt</ComboBoxItem>
+			<ComboBoxItem>Kiszállítás alatt</ComboBoxItem>
+			<ComboBoxItem>Kiszállítva</ComboBoxItem>
+			<ComboBoxItem>Törölve</ComboBoxItem>
+		</ComboBox>
+		<Label Grid.Row="7" VerticalAlignment="Center" HorizontalAlignment="Right">Ár</Label>
+		<TextBox Grid.Row="7" Grid.Column="1" Text="{Binding Price}"/>
+		<Label Grid.Row="8" VerticalAlignment="Center" HorizontalAlignment="Right">Napok a kiszállításig</Label>
+		<TextBox Grid.Row="8" Grid.Column="1" Text="{Binding DaysLeft}" IsEnabled="{Binding IsDaysLeftEnabled}"/>
+		<StackPanel Orientation="Horizontal" Grid.Row="9" Grid.ColumnSpan="2"  VerticalAlignment="Top" HorizontalAlignment="Center">
+			<Button IsVisible="{Binding IsEditing}" Command="{Binding CancelEditCommand}">Mégsem</Button>
+			<Button Command="{Binding SubmitFormCommand}" Content="{Binding SubmitFormText}"/>
+		</StackPanel>
+	</Grid>
+</UserControl>
